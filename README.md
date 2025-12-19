@@ -1,30 +1,28 @@
-# MEFLUT Optimized Version: Ready-to-Train Code Repository
+# MEFLUT 优化版本：可直接训练的代码库
 
-**This is an unofficial repository. (But can be directly used for training)**
+**这是一个非官方的代码库。（但可以直接用于训练）**
 
-## [ICCV 2023] MEFLUT: Unsupervised 1D Lookup Tables for Multi-exposure Image Fusion [Paper](https://arxiv.org/abs/2309.11847)
+[🇺🇸 English Version](./README-en.md)
 
-## Abstract
+## [ICCV 2023] MEFLUT: 无监督的1D查找表用于多曝光图像融合 [论文](https://arxiv.org/abs/2309.11847)
 
-In this paper, we introduce a new approach for high-quality multi-exposure image fusion (MEF). We show that the fusion weights of an exposure can be encoded into a 1D lookup table (LUT), which takes pixel intensity value as input and produces fusion weight as output. We learn one 1D LUT for each exposure, then all the pixels from different exposures can query 1D LUT of that exposure independently for high-quality and efficient fusion. Specifically, to learn these 1D LUTs, we involve attention mechanism in various dimensions including frame, channel and spatial ones into the MEF task so as to bring us significant quality improvement over the state-of-the-art (SOTA). In addition, we collect a new MEF dataset consisting of 960 samples, 155 of which are manually tuned by professionals as ground-truth for evaluation. Our network is trained by this dataset in an unsupervised manner. Extensive experiments are conducted to demonstrate the effectiveness of all the newly proposed components, and results show that our approach outperforms the SOTA in our and another representative dataset SICE, both qualitatively and quantitatively. Moreover, our 1D LUT approach takes less than 4ms to run a 4K image on a PC GPU. Given its high quality, efficiency and robustness, our method has been shipped into millions of Android mobiles across multiple brands world-wide.
+## 🚀 流程
 
-## Pipeline
+![流程图](./assets/pipeline.png)
 
-![pipeline](./assets/pipeline.png)
+## 📖 使用方法
+### 🛠 环境要求
 
-## Usage
-### Requirements
-
-This code is developed under 
+此代码在以下环境下开发：
 
 * Python 3.7.10
 * Pytorch 1.12.1
 * torchvision 0.13.1
-* CUDA 10.0 on Ubuntu 18.04
+* CUDA 10.0，运行于 Ubuntu 18.04
 
-We strongly recommend you using anaconda to ensure you can get the same results as us. 
+强烈建议使用 Anaconda 来确保可以获得与我们相同的结果。
 
-Install the require dependencies:
+安装所需依赖：
 
 ```bash
 conda create -n meflut  python=3.7.10
@@ -32,9 +30,7 @@ conda activate meflut
 pip install -r requirements.txt
 ```
 
-## Usage
-
-### Download SICE and place in root
+### 📂 下载 SICE 数据集并放置于根目录
 
 [Google Drive](https://drive.google.com/file/u/0/d/1HiLtYiyT9R7dR9DRTLRlUUrAicC4zzWN/view?pli=1)
 ```
@@ -43,36 +39,38 @@ pip install -r requirements.txt
 |  |  |--Dataset_Part1
 ...
 ```
-### Convert SICE to Proceed SICE
+### 🔄 转换 SICE 数据集为可处理格式
 
 ```
 1. cd data_utils
 2. python data_selection.py
 3. cd ../train_processed
-4. make a file "train.txt" containing the index for training like
+4. 创建一个名为 "train.txt" 的文件，包含训练索引，例如：
     1
     2
     3
     ...
     360
 ```
-**Note: --n_frames in main.py should be the same frames as the data_selection.py.**
+**注意：main.py 中的 --n_frames 参数应与 data_selection.py 中的帧数一致。**
 
-### Convert MEFLUT dataset to Proceed
+### 🔄 转换 MEFLUT 数据集为可处理格式
 
-The same operation for [MEFLUT dataset](https://huggingface.co/datasets/peterJing/MEFLUT/tree/main)
+对 [MEFLUT 数据集](https://huggingface.co/datasets/peterJing/MEFLUT/tree/main) 执行相同操作。
 
-### Training
+### 🏋️ 训练
 ```
 1. cd MEFLUT
 2. python main.py --status 1dluts_train 
 ```
 
-### Testing
+### 🧪 测试
 ```
 1. cd MEFLUT
 2. python main.py --status 1dluts_eval
 ```
 
+## 🙏 致谢
 
+此项目基于 [MEFLUT](https://github.com/Hedlen/MEFLUT) 的优化。
 
