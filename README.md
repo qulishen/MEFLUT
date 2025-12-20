@@ -4,7 +4,7 @@
 
 [🇺🇸 English Version](./README-en.md)
 
-## [ICCV 2023] MEFLUT: 无监督的1D查找表用于多曝光图像融合 [论文](https://arxiv.org/abs/2309.11847)
+## [ICCV 2023] MEFLUT: Unsupervised 1D Lookup Tables for Multi-exposure Image Fusion [论文](https://arxiv.org/abs/2309.11847)
 
 ## 🚀 流程
 
